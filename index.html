@@ -1,0 +1,307 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Favourite Person 💗</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Falling flowers and rose petals on every screen -->
+    <div id="fallingDecorations"></div>
+
+    <!-- Background music -->
+    <audio id="music1" src="music/music1.mp3" loop></audio>
+    <audio id="music2" src="music/music2.mp3" loop></audio>
+
+    <!-- Music control -->
+    <button id="musicControl" class="music-control hidden">🔊</button>
+
+
+    <!-- SCREEN 1: PASSWORD -->
+    <section id="passwordScreen" class="screen active">
+
+        <div class="password-card">
+
+            <h1>Hey Birthday Girl! 🎀</h1>
+
+            <img src="images/childhood.jpg"
+                 alt="Childhood memory"
+                 class="childhood-photo">
+
+            <p class="password-subtitle">
+                A little surprise is waiting for you! 💗
+            </p>
+
+            <p class="password-label">Enter the magic number</p>
+
+            <div class="password-dots">
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+            </div>
+
+            <div class="keypad">
+
+                <button class="key" data-key="1">1</button>
+                <button class="key" data-key="2">2</button>
+                <button class="key" data-key="3">3</button>
+
+                <button class="key" data-key="4">4</button>
+                <button class="key" data-key="5">5</button>
+                <button class="key" data-key="6">6</button>
+
+                <button class="key" data-key="7">7</button>
+                <button class="key" data-key="8">8</button>
+                <button class="key" data-key="9">9</button>
+
+                <button class="key clear-key" data-key="clear">⌫</button>
+                <button class="key" data-key="0">0</button>
+                <button class="key clear-key" data-key="reset">↻</button>
+
+            </div>
+
+            <p id="passwordMessage"></p>
+
+            <div id="passwordClues" class="password-clues hidden">
+                <p>The magic number has four digits. 🔢</p>
+                <p>It's a year from the past, not a random number. 🗓️</p>
+                <p>Think about the year you were born! 🎂</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SCREEN 2: BIRTHDAY LETTER -->
+    <section id="letterScreen" class="screen">
+
+        <div class="letter-container">
+
+            <h1>Happy Birthday, Diduuuu!! 💗</h1>
+
+            <div class="memory-photos">
+
+                <img src="images/memory1.jpg" alt="Memory 1">
+
+                <img src="images/memory2.jpg" alt="Memory 2">
+
+                <img src="images/memory3.jpg" alt="Memory 3">
+
+            </div>
+
+            <div class="letter-card">
+
+                <p>To my favourite person,</p>
+
+                <p>
+                    Happy Birthday to the most special sister! 💗
+                </p>
+
+                <p>
+                    No matter how much we grow up, you'll always be that
+                    special person who is a part of all my favourite memories.
+                </p>
+
+                <p>
+                    Thank you for all the laughs, silly fights, little moments
+                    and memories that I will always treasure.
+                </p>
+
+                <p>
+                    I hope your day is filled with happiness, love, laughter
+                    and everything your heart wishes for.
+                </p>
+
+                <p>
+                    May this year bring you endless smiles and beautiful
+                    memories. You deserve all the happiness in the world! 💕
+                </p>
+
+                <p>
+                    Lots and lots of love,
+                    <br>
+                    <strong>Chinuuuu 🫶🏻</strong>
+                </p>
+
+            </div>
+
+            <button id="letterNextButton" class="next-button">
+                There's More... 🎂
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- SCREEN 3: CAKE -->
+    <section id="cakeScreen" class="screen">
+
+        <div class="cake-container">
+
+            <h1>Make a Wish! 🎂</h1>
+
+            <p id="cakeInstruction">
+                Your birthday wish is waiting...
+            </p>
+
+            <button id="startCakeButton" class="next-button">
+                Tap to begin! 💗
+            </button>
+
+            <div id="countdown" class="countdown hidden"></div>
+
+            <div class="cake-scene">
+
+                <div class="candles">
+
+                    <!-- Candle 1 -->
+                    <div class="candle">
+                        <div class="flame"></div>
+                        <div class="smoke"></div>
+                    </div>
+
+                    <!-- Candle 2 -->
+                    <div class="candle">
+                        <div class="flame"></div>
+                        <div class="smoke"></div>
+                    </div>
+
+                    <!-- Candle 3 -->
+                    <div class="candle">
+                        <div class="flame"></div>
+                        <div class="smoke"></div>
+                    </div>
+
+                    <!-- Candle 4 -->
+                    <div class="candle">
+                        <div class="flame"></div>
+                        <div class="smoke"></div>
+                    </div>
+
+                </div>
+
+                <div class="cake">
+
+                    <div class="cake-top"></div>
+                    <div class="cake-middle"></div>
+                    <div class="cake-bottom"></div>
+
+                </div>
+
+                <div class="cake-plate"></div>
+
+            </div>
+
+            <p id="cakeWish" class="cake-wish hidden">
+                Wish made! 💗
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- SCREEN 4: 29 HEARTS -->
+    <section id="heartsScreen" class="screen">
+
+        <div class="hearts-container">
+
+            <h1>29 Little Hearts 💗</h1>
+
+            <p id="heartInstruction">
+                29 little hearts, 29 little surprises!
+                Tap each heart to pop it! 💗
+            </p>
+
+            <p id="heartCounter">Heart 1 of 29</p>
+
+            <!-- The heart appears in this separate area -->
+            <div id="heartArea" class="heart-area">
+
+                <button id="heart" class="heart-button hidden"
+                        aria-label="Pop the heart">
+
+                    <span class="heart-shape"></span>
+
+                </button>
+
+            </div>
+
+            <!-- Messages are separate so the heart never covers them -->
+            <div class="heart-message-slot">
+
+                <div id="heartMessage" class="heart-message hidden"></div>
+
+            </div>
+
+            <!-- Final thank-you message -->
+            <div id="thankYouMessage" class="thank-you-message hidden">
+
+                <h2>Thank You! 💗</h2>
+
+                <p>
+                    Thank you for always being there for me.
+                    For every laugh, every little moment, and every time
+                    you stood by my side — thank you for being my constant.
+                </p>
+
+                <p>
+                    I'm so lucky to have you as my sister.
+                    No matter what, I'll always have your back too.
+                </p>
+
+                <h3>Love you endlessly! 🫶</h3>
+
+                <button id="lastThingButton" class="next-button">
+                    One Last Thing... 🎀
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SCREEN 5: FINAL MESSAGE -->
+    <section id="finalScreen" class="screen">
+
+        <div class="final-card">
+
+            <h1>HAPPY BIRTHDAY TO YOU!! 🎂</h1>
+
+            <div class="final-decoration">🌸 💗 🌷</div>
+
+            <p>
+                I hope this little surprise made you smile.
+                You deserve all the love, happiness and beautiful things
+                this world has to offer.
+            </p>
+
+            <p>
+                Keep smiling, keep shining and never forget how special
+                you are to me.
+            </p>
+
+            <p class="final-love">
+                Love you endlessly! 💕
+            </p>
+
+            <h2>Chinuuuu 🫶</h2>
+
+        </div>
+
+    </section>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>

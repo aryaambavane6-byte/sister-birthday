@@ -1,0 +1,801 @@
+
+/* GENERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    background: #fff5f8;
+    color: #9b5874;
+    overflow-x: hidden;
+}
+
+.hidden {
+    display: none !important;
+}
+
+
+/* FALLING FLOWERS AND PETALS */
+
+#fallingDecorations {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.falling-decoration {
+    position: absolute;
+    top: -60px;
+    animation: fallDown linear forwards;
+    opacity: 0.45;
+    pointer-events: none;
+    user-select: none;
+}
+
+@keyframes fallDown {
+
+    0% {
+        transform: translateY(-30px) rotate(0deg);
+    }
+
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+    }
+
+}
+
+
+/* SCREEN LAYOUT */
+
+.screen {
+    display: none;
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    width: 100%;
+    padding: 35px 18px;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.screen.active {
+    display: flex;
+}
+
+h1 {
+    font-size: clamp(28px, 5vw, 42px);
+    color: #c56d91;
+    margin-bottom: 18px;
+}
+
+p {
+    line-height: 1.7;
+}
+
+
+/* BUTTONS */
+
+.next-button {
+    border: none;
+    background: #e8a9c2;
+    color: white;
+    padding: 13px 28px;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 22px;
+    box-shadow: 0 5px 14px rgba(190, 115, 148, 0.18);
+    transition: 0.25s;
+}
+
+.next-button:hover {
+    background: #d98eae;
+    transform: translateY(-2px);
+}
+
+button {
+    font-family: inherit;
+}
+
+
+/* MUSIC BUTTON */
+
+.music-control {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    z-index: 20;
+    border: none;
+    border-radius: 50%;
+    width: 43px;
+    height: 43px;
+    background: #f5dce7;
+    font-size: 19px;
+    cursor: pointer;
+}
+
+
+/* PASSWORD SCREEN */
+
+.password-card {
+    width: min(100%, 430px);
+    padding: 28px 24px;
+    border-radius: 25px;
+    background: rgba(255, 255, 255, 0.88);
+    box-shadow: 0 8px 30px rgba(186, 126, 151, 0.13);
+    position: relative;
+    z-index: 2;
+}
+
+.password-card h1 {
+    margin-bottom: 15px;
+}
+
+.childhood-photo {
+    width: 190px;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 20px;
+    border: 5px solid #f8dce8;
+    margin-bottom: 15px;
+}
+
+.password-subtitle {
+    margin-bottom: 18px;
+}
+
+.password-label {
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.password-dots {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.dot {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    border: 2px solid #d99ab5;
+    background: transparent;
+}
+
+.dot.filled {
+    background: #d99ab5;
+}
+
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 65px);
+    justify-content: center;
+    gap: 10px;
+}
+
+.key {
+    height: 52px;
+    border: none;
+    border-radius: 15px;
+    background: #fae7ef;
+    color: #a65e7d;
+    font-size: 21px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.key:hover {
+    background: #f3d1e0;
+    transform: scale(1.04);
+}
+
+.clear-key {
+    background: #f8dce7;
+}
+
+#passwordMessage {
+    color: #c46e91;
+    font-weight: bold;
+    margin-top: 16px;
+    min-height: 28px;
+}
+
+.password-clues {
+    margin-top: 12px;
+    padding: 13px;
+    background: #fff2f7;
+    border-radius: 15px;
+    font-size: 14px;
+}
+
+.password-clues p {
+    margin: 5px 0;
+}
+
+
+/* LETTER SCREEN */
+
+.letter-container {
+    width: min(100%, 850px);
+    position: relative;
+    z-index: 2;
+}
+
+.memory-photos {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin: 20px auto 25px;
+}
+
+.memory-photos img {
+    width: 190px;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 18px;
+    border: 5px solid white;
+    box-shadow: 0 5px 18px rgba(177, 114, 142, 0.15);
+}
+
+.letter-card {
+    width: min(100%, 680px);
+    margin: auto;
+    padding: 28px;
+    text-align: left;
+    background: rgba(255, 255, 255, 0.91);
+    border: 1px solid #f7dce7;
+    border-radius: 22px;
+    box-shadow: 0 7px 25px rgba(185, 124, 150, 0.12);
+}
+
+.letter-card p {
+    margin-bottom: 13px;
+    font-size: 16px;
+    color: #87516a;
+}
+
+.letter-card p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* CAKE SCREEN */
+
+.cake-container {
+    width: min(100%, 550px);
+    position: relative;
+    z-index: 2;
+}
+
+.cake-container h1 {
+    margin-bottom: 10px;
+}
+
+#cakeInstruction {
+    font-size: 18px;
+    margin: 12px 0 15px;
+    color: #a96883;
+    min-height: 30px;
+}
+
+#startCakeButton {
+    margin-top: 5px;
+}
+
+.countdown {
+    font-size: 65px;
+    font-weight: bold;
+    color: #d17e9f;
+    margin: 10px 0;
+    animation: countdownPop 0.5s ease;
+}
+
+@keyframes countdownPop {
+    0% {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+
+/* CAKE */
+
+.cake-scene {
+    width: 100%;
+    max-width: 390px;
+    margin: 30px auto 10px;
+    position: relative;
+    padding-top: 65px;
+}
+
+.candles {
+    display: flex;
+    justify-content: center;
+    gap: 29px;
+    position: relative;
+    z-index: 3;
+    height: 75px;
+}
+
+.candle {
+    width: 12px;
+    height: 65px;
+    background: repeating-linear-gradient(
+        45deg,
+        #f4b5cb,
+        #f4b5cb 6px,
+        #fff0f5 6px,
+        #fff0f5 12px
+    );
+    border-radius: 4px 4px 2px 2px;
+    position: relative;
+}
+
+.flame {
+    position: absolute;
+    width: 17px;
+    height: 25px;
+    background: radial-gradient(
+        ellipse at 50% 70%,
+        #fff5a5 0%,
+        #ffbf54 45%,
+        #ff8b52 75%
+    );
+    border-radius: 50% 50% 45% 45%;
+    top: -27px;
+    left: -2px;
+    transform-origin: bottom center;
+    animation: flicker 0.8s infinite alternate;
+    box-shadow: 0 0 14px rgba(255, 177, 74, 0.45);
+}
+
+@keyframes flicker {
+    0% {
+        transform: rotate(-4deg) scale(1);
+    }
+
+    100% {
+        transform: rotate(4deg) scale(1.08, 0.95);
+    }
+}
+
+
+/* BLOWING ANIMATION */
+
+.candle.blowing .flame {
+    animation: flameBlow 2s ease-in forwards;
+}
+
+@keyframes flameBlow {
+
+    0% {
+        opacity: 1;
+        transform: rotate(0deg) scale(1);
+    }
+
+    20% {
+        opacity: 1;
+        transform: rotate(30deg) scale(1.1, 0.8);
+    }
+
+    45% {
+        opacity: 1;
+        transform: rotate(55deg) scale(0.8, 0.7);
+    }
+
+    70% {
+        opacity: 0.7;
+        transform: rotate(70deg) scale(0.5, 0.5);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(10px, -8px) rotate(80deg) scale(0.1);
+    }
+
+}
+
+.smoke {
+    position: absolute;
+    top: -31px;
+    left: 3px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: rgba(175, 165, 170, 0.35);
+    opacity: 0;
+}
+
+.candle.blown .smoke {
+    animation: smokeRise 1.5s ease-out forwards;
+}
+
+@keyframes smokeRise {
+
+    0% {
+        opacity: 0;
+        transform: translateY(0) scale(0.5);
+    }
+
+    30% {
+        opacity: 0.6;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-35px) scale(2.5);
+    }
+
+}
+
+
+/* CAKE BODY */
+
+.cake {
+    width: 250px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+}
+
+.cake-top {
+    height: 35px;
+    width: 250px;
+    background: #f8c8d9;
+    border-radius: 50%;
+    position: relative;
+    z-index: 2;
+    border: 3px solid #f3a9c5;
+}
+
+.cake-middle {
+    height: 55px;
+    width: 250px;
+    background: #e9a3bf;
+    margin-top: -17px;
+    border-radius: 0 0 15px 15px;
+    border-bottom: 7px solid #d986a8;
+}
+
+.cake-bottom {
+    height: 15px;
+    width: 250px;
+    background: #f7c6d8;
+    border-radius: 50%;
+    margin-top: -5px;
+}
+
+.cake-plate {
+    width: 310px;
+    height: 17px;
+    background: #f3dce6;
+    border-radius: 50%;
+    margin: -2px auto 0;
+}
+
+.cake-wish {
+    margin-top: 25px;
+    font-size: 26px;
+    color: #c56d91;
+    font-weight: bold;
+}
+
+
+/* HEARTS SCREEN */
+
+.hearts-container {
+    width: min(100%, 650px);
+    position: relative;
+    z-index: 2;
+}
+
+.hearts-container h1 {
+    margin-bottom: 10px;
+}
+
+#heartInstruction {
+    font-size: 17px;
+    margin: 10px 0;
+}
+
+#heartCounter {
+    font-size: 14px;
+    color: #c1849d;
+    margin-top: 8px;
+    font-weight: bold;
+}
+
+
+/* HEART AREA */
+
+.heart-area {
+    position: relative;
+    width: 100%;
+    height: 210px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.heart-button {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: heartAppear 0.5s ease;
+}
+
+@keyframes heartAppear {
+    0% {
+        transform: scale(0.3);
+        opacity: 0;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.heart-shape {
+    width: 52px;
+    height: 52px;
+    background: #f5cbdc;
+    position: relative;
+    transform: rotate(-45deg);
+    border-radius: 5px;
+    box-shadow: 0 4px 15px rgba(196, 143, 165, 0.12);
+}
+
+.heart-shape::before,
+.heart-shape::after {
+    content: "";
+    width: 52px;
+    height: 52px;
+    position: absolute;
+    background: inherit;
+    border-radius: 50%;
+}
+
+.heart-shape::before {
+    top: -26px;
+    left: 0;
+}
+
+.heart-shape::after {
+    top: 0;
+    left: 26px;
+}
+
+
+/* PASTEL HEART COLOURS */
+
+.heart-button.pastel-1 .heart-shape {
+    background: #f5cbdc;
+}
+
+.heart-button.pastel-2 .heart-shape {
+    background: #f6d9df;
+}
+
+.heart-button.pastel-3 .heart-shape {
+    background: #f4d4e8;
+}
+
+.heart-button.pastel-4 .heart-shape {
+    background: #f8dfd7;
+}
+
+.heart-button.pastel-5 .heart-shape {
+    background: #ead9ed;
+}
+
+.heart-button.pastel-6 .heart-shape {
+    background: #f6e1e9;
+}
+
+
+/* HEART MESSAGE - SEPARATE FROM HEART */
+
+.heart-message-slot {
+    min-height: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 3;
+}
+
+.heart-message {
+    width: min(100%, 370px);
+    padding: 16px;
+    border-radius: 18px;
+    background: rgba(255, 249, 252, 0.96);
+    border: 1px solid #f4dce7;
+    color: #ad6b87;
+    font-size: 19px;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(190, 139, 160, 0.1);
+    animation: messageAppear 0.35s ease;
+}
+
+@keyframes messageAppear {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* HEART POP */
+
+.heart-button.popping {
+    animation: heartPop 0.35s ease forwards;
+}
+
+@keyframes heartPop {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    50% {
+        transform: scale(1.35);
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: scale(0);
+        opacity: 0;
+    }
+}
+
+
+/* THANK YOU AFTER 29 HEARTS */
+
+.thank-you-message {
+    width: min(100%, 500px);
+    margin: 10px auto 0;
+    padding: 25px;
+    background: rgba(255, 249, 252, 0.96);
+    border: 1px solid #f2dce6;
+    border-radius: 23px;
+    box-shadow: 0 5px 20px rgba(190, 139, 160, 0.1);
+    position: relative;
+    z-index: 3;
+    animation: messageAppear 0.5s ease;
+}
+
+.thank-you-message h2 {
+    color: #c56d91;
+    margin-bottom: 14px;
+    font-size: 28px;
+}
+
+.thank-you-message p {
+    margin: 12px 0;
+    color: #936078;
+}
+
+.thank-you-message h3 {
+    color: #c56d91;
+    margin-top: 15px;
+}
+
+
+/* FINAL SCREEN */
+
+.final-card {
+    width: min(100%, 600px);
+    padding: 35px 25px;
+    border-radius: 25px;
+    background: rgba(255, 250, 252, 0.9);
+    border: 1px solid #f5dce6;
+    box-shadow: 0 8px 28px rgba(190, 139, 160, 0.12);
+    position: relative;
+    z-index: 2;
+}
+
+.final-card h1 {
+    font-size: clamp(27px, 5vw, 40px);
+}
+
+.final-card p {
+    margin: 18px 0;
+    font-size: 17px;
+}
+
+.final-decoration {
+    font-size: 30px;
+    margin: 15px 0;
+}
+
+.final-love {
+    color: #c56d91;
+    font-weight: bold;
+    font-size: 20px !important;
+}
+
+.final-card h2 {
+    color: #c56d91;
+    margin-top: 20px;
+}
+
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+
+    .screen {
+        padding: 25px 14px;
+    }
+
+    .password-card {
+        padding: 24px 16px;
+    }
+
+    .memory-photos {
+        gap: 7px;
+        margin: 15px auto 20px;
+    }
+
+    .memory-photos img {
+        width: 30%;
+        height: auto;
+        aspect-ratio: 1 / 1;
+        border-radius: 12px;
+        border-width: 3px;
+    }
+
+    .letter-card {
+        padding: 20px;
+    }
+
+    .letter-card p {
+        font-size: 14px;
+    }
+
+    .cake-scene {
+        transform: scale(0.9);
+        margin-top: 15px;
+    }
+
+    .heart-area {
+        height: 190px;
+    }
+
+    .thank-you-message {
+        padding: 20px;
+    }
+
+}
